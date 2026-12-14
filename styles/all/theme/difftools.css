@@ -1,0 +1,188 @@
+/*
+ * Diff Tools: the [dif] block and the editor assistant.
+ * Colours are tokens on the block; difftools.js adds --dark when the block
+ * sits on a dark background, so dark board styles need no extra setting.
+ */
+.difftools-box,
+.difftools-dialog {
+	--difftools-ink: #24292F;
+	--difftools-muted: #57606A;
+	--difftools-surface: #FFFFFF;
+	--difftools-panel: #F6F8FA;
+	--difftools-line: #D0D7DE;
+	--difftools-add-ink: #116329;
+	--difftools-add-bg: #DAFBE1;
+	--difftools-add-mark: #2DA44E;
+	--difftools-del-ink: #A40E26;
+	--difftools-del-bg: #FFEBE9;
+	--difftools-del-mark: #CF222E;
+	--difftools-hunk-ink: #0550AE;
+	--difftools-hunk-bg: #DDF4FF;
+	--difftools-focus: #0969DA;
+	--difftools-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+.difftools-box--dark,
+.difftools-dialog--dark {
+	--difftools-ink: #E6EDF3;
+	--difftools-muted: #9DA7B3;
+	--difftools-surface: #0D1117;
+	--difftools-panel: #161B22;
+	--difftools-line: #30363D;
+	--difftools-add-ink: #AFF5B4;
+	--difftools-add-bg: #12381F;
+	--difftools-add-mark: #3FB950;
+	--difftools-del-ink: #FFDCD7;
+	--difftools-del-bg: #4B1418;
+	--difftools-del-mark: #F85149;
+	--difftools-hunk-ink: #A5D6FF;
+	--difftools-hunk-bg: #10294A;
+	--difftools-focus: #58A6FF;
+}
+
+/* ---------------------------------------------------------------- [dif] block */
+.difftools-box {
+	margin: 10px 0;
+	overflow: hidden;
+	border: 1px solid var(--difftools-line);
+	border-radius: 6px;
+	background: var(--difftools-surface);
+	color: var(--difftools-ink);
+}
+
+.difftools-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 4px 12px;
+	padding: 7px 12px;
+	border-bottom: 1px solid var(--difftools-line);
+	background: var(--difftools-panel);
+	color: var(--difftools-muted);
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.5;
+}
+
+.difftools-stats { display: inline-flex; gap: 8px; font-family: var(--difftools-mono); }
+.difftools-stats-add { color: var(--difftools-add-mark); }
+.difftools-stats-del { color: var(--difftools-del-mark); }
+
+.difftools-box pre.difftools-content {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	color: inherit;
+	font-family: var(--difftools-mono);
+	font-size: 12px;
+	line-height: 20px;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	tab-size: 4;
+}
+
+/* Before the script runs (or without JavaScript) the text is one padded block. */
+.difftools-box pre.difftools-content:not(.is-rendered) { padding: 6px 12px; }
+
+.difftools-line {
+	display: block;
+	min-height: 20px;
+	padding: 0 12px 0 9px;
+	border-left: 3px solid transparent;
+}
+
+.difftools-line--add { border-left-color: var(--difftools-add-mark); background: var(--difftools-add-bg); color: var(--difftools-add-ink); }
+.difftools-line--del { border-left-color: var(--difftools-del-mark); background: var(--difftools-del-bg); color: var(--difftools-del-ink); }
+.difftools-line--hunk { background: var(--difftools-hunk-bg); color: var(--difftools-hunk-ink); }
+
+/* ---------------------------------------------------------------- editor assistant */
+.difftools-dialog {
+	box-sizing: border-box;
+	width: min(1000px, calc(100% - 24px));
+	max-height: calc(100% - 24px);
+	padding: 20px;
+	overflow: auto;
+	border: 1px solid var(--difftools-line);
+	border-radius: 8px;
+	background: var(--difftools-surface);
+	color: var(--difftools-ink);
+	font-size: 13px;
+	line-height: 1.5;
+	text-align: left;
+	box-shadow: 0 12px 40px rgba(10, 16, 24, 0.35);
+}
+
+.difftools-dialog:not([open]) { display: none; }
+.difftools-dialog::backdrop { background: rgba(10, 16, 24, 0.6); }
+.difftools-dialog *, .difftools-dialog *::before, .difftools-dialog *::after { box-sizing: border-box; }
+.difftools-dialog [hidden] { display: none; }
+
+.difftools-dialog .difftools-dialog-title {
+	margin: 0 0 4px;
+	padding: 0;
+	border: 0;
+	color: var(--difftools-ink);
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.3;
+	text-transform: none;
+}
+
+.difftools-dialog .difftools-dialog-explain { margin: 0 0 14px; color: var(--difftools-muted); font-size: 13px; }
+.difftools-dialog-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.difftools-dialog-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.difftools-dialog label { color: var(--difftools-ink); font-size: 13px; font-weight: 700; }
+
+.difftools-dialog textarea {
+	width: 100%;
+	height: 45vh;
+	min-height: 140px;
+	margin: 0;
+	padding: 10px;
+	border: 1px solid var(--difftools-line);
+	border-radius: 6px;
+	background: var(--difftools-panel);
+	color: var(--difftools-ink);
+	font-family: var(--difftools-mono);
+	font-size: 12px;
+	line-height: 1.6;
+	resize: vertical;
+	white-space: pre;
+	overflow: auto;
+}
+
+.difftools-dialog .difftools-dialog-status { margin: 12px 0 0; padding: 8px 12px; border-left: 3px solid var(--difftools-del-mark); border-radius: 4px; background: var(--difftools-del-bg); color: var(--difftools-del-ink); font-size: 13px; }
+.difftools-dialog-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 14px; }
+.difftools-dialog-footer label { font-weight: 400; color: var(--difftools-muted); }
+.difftools-dialog select { min-height: 32px; padding: 4px 8px; border: 1px solid var(--difftools-line); border-radius: 6px; background: var(--difftools-surface); color: var(--difftools-ink); font-size: 13px; }
+.difftools-dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+
+.difftools-dialog .difftools-button {
+	min-height: 34px;
+	padding: 6px 16px;
+	border: 1px solid var(--difftools-line);
+	border-radius: 6px;
+	background: var(--difftools-panel);
+	color: var(--difftools-ink);
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.difftools-dialog .difftools-button--primary { border-color: #1F883D; background: #1F883D; color: #FFFFFF; }
+.difftools-dialog .difftools-button:hover { filter: brightness(0.95); }
+.difftools-dialog :is(textarea, select, .difftools-button):focus-visible { outline: 2px solid var(--difftools-focus); outline-offset: 1px; }
+
+@media (max-width: 700px) {
+	.difftools-dialog { padding: 14px; }
+	.difftools-dialog-fields { grid-template-columns: minmax(0, 1fr); }
+	.difftools-dialog textarea { height: 24vh; }
+	.difftools-dialog-actions { width: 100%; margin-left: 0; }
+	.difftools-dialog-actions .difftools-button { flex: 1 1 auto; }
+}
+
+/* The editor button stays hidden until the assistant script is ready. */
+#difftools-open[hidden] { display: none; }

@@ -1,0 +1,33 @@
+<button type="button" class="button button-secondary bbcode-dif" id="difftools-open" title="{L_DIFFTOOLS_BUTTON_TITLE}" aria-haspopup="dialog" hidden>
+	<i class="icon fa-columns fa-fw" aria-hidden="true"></i> <span>{L_DIFFTOOLS_BUTTON}</span>
+</button>
+
+<dialog id="difftools-dialog" class="difftools-dialog" aria-labelledby="difftools-dialog-title">
+	<h3 id="difftools-dialog-title" class="difftools-dialog-title">{L_DIFFTOOLS_WIZARD_TITLE}</h3>
+	<p class="difftools-dialog-explain">{L_DIFFTOOLS_WIZARD_EXPLAIN}</p>
+	<div class="difftools-dialog-fields">
+		<div class="difftools-dialog-field">
+			<label for="difftools-old">{L_DIFFTOOLS_OLD}</label>
+			<textarea id="difftools-old" spellcheck="false" autocomplete="off"></textarea>
+		</div>
+		<div class="difftools-dialog-field">
+			<label for="difftools-new">{L_DIFFTOOLS_NEW}</label>
+			<textarea id="difftools-new" spellcheck="false" autocomplete="off"></textarea>
+		</div>
+	</div>
+	<p class="difftools-dialog-status" id="difftools-status" role="status" aria-live="polite" data-empty="{L_DIFFTOOLS_EMPTY}" data-identical="{L_DIFFTOOLS_IDENTICAL}" hidden></p>
+	<div class="difftools-dialog-footer">
+		<label for="difftools-context">{L_DIFFTOOLS_CONTEXT}{L_COLON}</label>
+		<select id="difftools-context">
+			<option value="-1" selected="selected">{L_DIFFTOOLS_CONTEXT_ALL}</option>
+			<option value="3">3</option>
+			<option value="5">5</option>
+			<option value="10">10</option>
+		</select>
+		<span class="difftools-dialog-actions">
+			<button type="button" class="difftools-button" id="difftools-cancel">{L_CANCEL}</button>
+			<button type="button" class="difftools-button difftools-button--primary" id="difftools-insert">{L_DIFFTOOLS_INSERT}</button>
+		</span>
+	</div>
+</dialog>
+<!-- INCLUDEJS @mundophpbb_difftools/difftools_wizard.js -->

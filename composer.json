@@ -1,10 +1,10 @@
 {
     "name": "mundophpbb/difftools",
     "type": "phpbb-extension",
-    "description": "A code comparison (Diff) tool featuring a modal wizard for the message editor..",
+    "description": "A [dif] BBCode that shows code comparisons with added and removed lines highlighted, plus an editor assistant that builds the comparison from two versions of a text.",
     "homepage": "https://mundophpbb.com.br",
-    "version": "1.0.0",
-    "license": "GPL-2.0-or-later",
+    "version": "1.1.1",
+    "license": "GPL-2.0-only",
     "authors": [
         {
             "name": "Chico Gois",
